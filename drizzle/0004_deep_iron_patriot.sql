@@ -1,0 +1,2 @@
+ALTER TABLE "connections" ADD COLUMN "writer_subscription_id" text;--> statement-breakpoint
+ALTER TABLE "connections" ADD CONSTRAINT "connections_writer_subscription_id_subscriptions_id_fk" FOREIGN KEY ("writer_subscription_id") REFERENCES "public"."subscriptions"("id") ON DELETE set null ON UPDATE no action;

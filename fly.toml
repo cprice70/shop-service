@@ -1,0 +1,35 @@
+app = "shop-service"
+primary_region = "iad"
+
+[build]
+
+[deploy]
+  release_command = "node dist/migrate.js"
+
+[processes]
+  web = "node dist/web/index.js"
+  worker = "node dist/worker/index.js"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["web"]
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  method = "GET"
+  path = "/live"
+
+[env]
+  PORT = "8080"
+
+# Sized deliberately rather than left to Fly's 1 GB default. This service is I/O
+# bound — poll, normalize, write — and holds no large working set. Resize with
+# `fly scale memory` if the worker ever shows memory pressure.
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

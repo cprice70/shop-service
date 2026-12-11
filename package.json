@@ -1,0 +1,52 @@
+{
+  "name": "shop-service",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run --exclude '**/*.integration.test.ts'",
+    "test:integration": "vitest run integration.test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "web": "node dist/web/server.js",
+    "worker": "node dist/worker/index.js",
+    "build:scripts": "rm -rf dist-scripts && tsc -p tsconfig.scripts.json",
+    "import:credentials": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/import-shopsync-credentials.js",
+    "create:merchant": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/create-merchant.js",
+    "create:subscription": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/create-subscription.js",
+    "reemit:orders": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/reemit-orders.js",
+    "connect:walmart": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/connect-walmart.js",
+    "probe:walmart": "pnpm build:scripts && node dist-scripts/scripts/probe-walmart.js",
+    "connect:shopify": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/connect-shopify.js",
+    "probe:shopify": "pnpm build:scripts && node dist-scripts/scripts/probe-shopify.js",
+    "set:writer": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/set-writer.js",
+    "probe:etsy-inventory": "pnpm build:scripts && node --env-file=.env dist-scripts/scripts/probe-etsy-inventory.js"
+  },
+  "dependencies": {
+    "@cprice70/channel-connectors": "github:cprice70/channel-connectors#v0.9.1",
+    "drizzle-orm": "^0.44.6",
+    "fastify": "^5.6.1",
+    "pg": "^8.16.3",
+    "pg-boss": "^10.3.2",
+    "pino": "^9.13.1",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.9",
+    "@types/pg": "^8.15.5",
+    "drizzle-kit": "^0.31.5",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@cprice70/channel-connectors"
+    ]
+  }
+}
